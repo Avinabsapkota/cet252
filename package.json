@@ -1,0 +1,21 @@
+{
+  "name": "fruits-prototype",
+  "version": "1.0.0",
+  "description": "CET252 Fruits API and Client",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "start-server-and-test start http://localhost:3000 \"npx testcafe chrome test.js\""
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "apidoc": "^1.1.0",
+    "start-server-and-test": "^3.0.0",
+    "testcafe": "^3.7.2"
+  }
+}

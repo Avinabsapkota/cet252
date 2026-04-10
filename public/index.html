@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fresh Fruits UI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="container header-container">
+      <div>
+      
+        <h1 id="headerTitle">Fresh Fruits </h1>
+      </div>
+      <div class="header-actions">
+        <button id="refreshBtn" class="btn ghost">Refresh</button>
+        <a href="#" id="viewToggleBtn" class="btn primary">Add New Fruit</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container page-shell">
+
+    <!-- Messages will be injected here -->
+
+    <!-- Directory View -->
+    <div id="directoryView" style="display: none;">
+      <section id="emptyMessage" class="message" style="display: none;">No fruits found in the database.</section>
+      <section id="fruitsGrid" class="fruits-grid"></section>
+    </div>
+
+    <!-- Detail/Editor View -->
+    <div id="detailView" class="detail-layout" style="display: none;">
+      <aside class="panel preview-panel" id="previewPanel">
+        <p class="eyebrow" id="previewEyebrow">New Entry</p>
+        <h2 id="previewName">Untitled Fruit</h2>
+        <p class="preview-copy">Update the fruit details here. This page merges the old admin actions into a single
+          detail view.</p>
+
+        <div class="fruit-divider"></div>
+
+        <div class="fruit-detail">
+          <span class="detail-label">Color</span>
+          <span class="detail-value" id="previewColor">N/A</span>
+        </div>
+        <div class="fruit-detail">
+          <span class="detail-label">Taste</span>
+          <span class="detail-value" id="previewTaste">N/A</span>
+        </div>
+        <div class="fruit-detail">
+          <span class="detail-label">Calories</span>
+          <span class="detail-value" id="previewCalories">0 kcal</span>
+        </div>
+        <div class="price-tag" id="previewPrice">$0.00 / kg</div>
+
+        <a href="#" id="backToDirectoryBtn" class="btn ghost full-width" style="display: none; margin-top: 20px;">Back
+          to Directory</a>
+      </aside>
+
+      <section class="panel card">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Editor</p>
+            <h2 id="formTitle">Add Fruit</h2>
+          </div>
+        </div>
+
+        <form id="fruitForm" class="fruit-form">
+          <input type="hidden" id="fruitId" name="id">
+
+          <label>
+            <span>Name</span>
+            <input type="text" id="fruitName" name="name" placeholder="Name" required>
+          </label>
+          <label>
+            <span>Color</span>
+            <input type="text" id="fruitColor" name="color" placeholder="Color" required>
+          </label>
+          <label>
+            <span>Taste</span>
+            <input type="text" id="fruitTaste" name="taste" placeholder="Taste">
+          </label>
+          <label>
+            <span>Calories</span>
+            <input type="number" id="fruitCalories" name="calories" placeholder="Calories">
+          </label>
+          <label>
+            <span>Price / kg</span>
+            <input type="number" step="0.01" id="fruitPrice" name="price_per_kg" placeholder="Price/kg">
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" id="saveBtn" class="btn primary">Add Fruit</button>
+            <button type="button" id="deleteBtn" class="btn danger" style="display: none;">Delete Fruit</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+
+</html>
